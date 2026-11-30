@@ -1,9 +1,8 @@
 /* Cinematic Matrix rain — bright heads, long dark trails, depth layers.
-   Disabled when prefers-reduced-motion. Can be paused from the page control. */
+   Disabled when prefers-reduced-motion. Runs only while Matrix mode is on. */
 (function (root) {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var canvas = document.getElementById("matrix");
-  var toggle = document.getElementById("rain-toggle");
   var paused = false;
   var raf = 0;
   var last = 0;
@@ -39,28 +38,9 @@
     if (canvas) canvas.style.display = "none";
   }
 
-  function applyToggle() {
-    if (!toggle) return;
-    toggle.setAttribute("aria-pressed", paused ? "true" : "false");
-    toggle.classList.toggle("is-paused", paused);
-    var resume = toggle.querySelector(".rain-label-resume");
-    var pause = toggle.querySelector(".rain-label-pause");
-    if (resume) resume.hidden = !paused;
-    if (pause) pause.hidden = paused;
-    var en = paused ? "Resume the code rain" : "Pause the code rain";
-    var zh = paused ? "恢复代码雨" : "暂停代码雨";
-    var zhPage = document.documentElement.classList.contains("is-zh");
-    if (toggle.getAttribute("data-en")) {
-      toggle.setAttribute("data-en", en);
-      toggle.setAttribute("data-zh", zh);
-    }
-    toggle.setAttribute("aria-label", zhPage ? zh : en);
-  }
-
   function setPaused(next) {
     if (!ctx || reduce.matches) return;
     paused = !!next;
-    applyToggle();
     if (paused) {
       stopLoop();
     } else if (visible && !raf) {
@@ -260,18 +240,42 @@
     get paused() { return paused; }
   };
 
-  if (reduce.matches || !canvas) {
-    if (toggle) toggle.hidden = true;
-    if (canvas) hideCanvas();
-    return;
+  function matrixOn() {
+    return !!(document.documentElement && document.documentElement.classList.contains("matrix-mode"));
   }
 
-  ctx = canvas.getContext("2d", { alpha: false });
-  if (!ctx) return;
+  function enableRain() {
+    if (reduce.matches || !canvas) return;
+    if (!ctx) {
+      ctx = canvas.getContext("2d", { alpha: false });
+      if (!ctx) return;
+    }
+    paused = false;
+    start();
+  }
 
-  start();
+  function disableRain() {
+    paused = true;
+    stopLoop();
+    if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    hideCanvas();
+  }
+
+  function syncRain() {
+    if (reduce.matches || !canvas) {
+      disableRain();
+      return;
+    }
+    if (matrixOn()) enableRain();
+    else disableRain();
+  }
+
+  if (canvas && !reduce.matches) {
+    ctx = canvas.getContext("2d", { alpha: false });
+  }
+
   window.addEventListener("resize", function () {
-    if (reduce.matches) return;
+    if (reduce.matches || !matrixOn() || !ctx) return;
     var wasPaused = paused;
     stopLoop();
     resize();
@@ -284,14 +288,14 @@
 
   document.addEventListener("visibilitychange", function () {
     visible = document.visibilityState !== "hidden";
-    if (!visible) return;
+    if (!visible || !matrixOn()) return;
     if (!paused && !raf && !reduce.matches) {
       last = 0;
       raf = requestAnimationFrame(draw);
     }
   });
 
-  if (typeof IntersectionObserver === "function") {
+  if (canvas && typeof IntersectionObserver === "function") {
     var io = new IntersectionObserver(
       function (entries) {
         visible = !!(entries[0] && entries[0].isIntersecting) && document.visibilityState !== "hidden";
@@ -301,23 +305,14 @@
     io.observe(canvas);
   }
 
-  if (toggle) {
-    toggle.hidden = false;
-    toggle.addEventListener("click", function () {
-      setPaused(!paused);
+  document.addEventListener("jeven:matrix", syncRain);
+
+  if (reduce.addEventListener) {
+    reduce.addEventListener("change", function (e) {
+      if (e.matches) disableRain();
+      else syncRain();
     });
-    applyToggle();
   }
 
-  reduce.addEventListener("change", function (e) {
-    if (e.matches) {
-      if (toggle) toggle.hidden = true;
-      teardown();
-    } else {
-      if (toggle) toggle.hidden = false;
-      paused = false;
-      applyToggle();
-      start();
-    }
-  });
+  syncRain();
 })(typeof window !== "undefined" ? window : globalThis);

@@ -47,13 +47,54 @@ assert(html.includes('id="talk-dialog"') && html.includes('role="dialog"'), "pre
 assert(html.includes('id="talk-back"'), "dialog has Back control");
 assert(html.includes('href="#about"') && html.includes('href="#experience"'), "section links to about and experience exist");
 assert(css.includes("prefers-reduced-motion"), "reduced-motion stylesheet present");
-assert(css.includes("--champagne") && css.includes("#050805"), "dark matrix palette with reserved gold accent");
+assert(css.includes("--champagne") && css.includes("#050805"), "matrix easter egg keeps the legacy green and gold tokens");
+assert(/:root\s*\{[^}]*--bg:\s*#f4f1eb/.test(css), "default canvas is warm off-white");
+assert(css.includes("#ea6a28") && css.includes("#f7770f"), "orange accent tokens are present");
+assert(/html\.matrix-mode\s+#matrix\s*\{[^}]*opacity:\s*0\.[6-9]/.test(css), "matrix rain is clearly visible only in matrix mode");
+assert(/#matrix\s*\{[^}]*display:\s*none/.test(css), "matrix canvas is hidden on the default canvas");
 assert(!html.includes("section-ivory") && !css.includes("--ivory") && !css.includes("#f3f0e6"), "ivory section surfaces removed");
 assert(css.includes("#talk-particles") && css.includes("is-canvas-active"), "static heading fallback styles exist");
 assert(intro.includes("prefers-reduced-motion") && intro.includes("jeven-boot-seen"), "boot intro remains skippable");
 assert(matrix.includes("prefers-reduced-motion"), "matrix respects reduced motion");
+assert(matrix.includes("matrix-mode"), "matrix rain waits for matrix mode");
 assert(!/#matrix\s*\{[^}]*opacity:\s*0\.1[0-9]/.test(css), "code rain is not visually suppressed to ~0.14");
-assert(/#matrix\s*\{[^}]*opacity:\s*0\.[6-9]/.test(css), "code rain stays clearly visible");
+assert(html.includes("AI Engineering in Practice") && html.includes("AI 工程实践"), "practice section is bilingual");
+assert(html.includes("Alongwater") && html.includes("沿水"), "Alongwater primer is present");
+const alongwaterHrefs = [...html.matchAll(/href="([^"]*alongwater[^"]*)"/g)].map((m) => m[1]);
+assert(alongwaterHrefs.length >= 3 && alongwaterHrefs.every((href) => href === "http://jevenzzh.tech/alongwater/"), "Alongwater card links to the course host over HTTP");
+assert(!/https:\/\/jevenzzh\.tech/.test(html), "course host is not linked over HTTPS");
+assert(html.includes("https://jevenzh.github.io"), "personal homepage stays on GitHub Pages");
+const redirect = html.match(/<script id="course-redirect">([\s\S]*?)<\/script>/);
+assert(!!redirect, "legacy course hash redirect is present");
+for (const hash of ["#outline", "#academy", "#atlas", "#field"]) {
+  assert(redirect[1].includes('"' + hash + '"'), "redirect keeps legacy hash " + hash);
+}
+function runRedirect(hash) {
+  let target = null;
+  const loc = { hash: hash, replace: function (url) { target = url; } };
+  vm.runInNewContext(redirect[1], { window: { location: loc } });
+  return target;
+}
+assert(runRedirect("#outline") === "http://jevenzzh.tech/alongwater/#outline", "outline bookmark leaves the homepage");
+assert(runRedirect("#academy") === "http://jevenzzh.tech/alongwater/#academy", "academy bookmark leaves the homepage");
+assert(runRedirect("#atlas") === "http://jevenzzh.tech/alongwater/#atlas", "atlas bookmark leaves the homepage");
+assert(runRedirect("#field") === "http://jevenzzh.tech/alongwater/#field", "field bookmark leaves the homepage");
+assert(runRedirect("#Outline") === "http://jevenzzh.tech/alongwater/#outline", "legacy hashes match regardless of case");
+assert(redirect[1].includes("toLowerCase()"), "course redirect lowercases the hash");
+assert(runRedirect("#practice") === null && runRedirect("") === null && runRedirect("#about") === null, "other hashes stay on the personal homepage");
+assert(html.includes("OpenDuck Mini") && html.includes("https://github.com/apirrone/Open_Duck_Mini"), "OpenDuck primer links the robot repo");
+assert(html.includes("https://github.com/nomi-bot/agent-voice-interface"), "Agent Voice Interface link retained");
+assert(html.includes("FarmBot"), "FarmBot lab card is present");
+assert(html.includes('id="temp-slider"') && html.includes("The sky is"), "temperature widget is present");
+assert(html.includes('id="rel-p"') && html.includes('id="path-switch"'), "agent reliability and workflow controls exist");
+assert(html.includes("OpenTelemetry") && html.includes("vLLM"), "evals and inference copy is present");
+assert(html.includes('data-theme-toggle') && html.includes('data-matrix-toggle'), "theme and matrix toggles exist");
+assert(html.includes('class="dock"'), "mobile dock exists");
+assert(css.includes("container-type"), "layout uses container queries");
+assert(css.includes("prefers-reduced-motion"), "reduced-motion stylesheet present");
+const prefs = html.match(/<script id="site-prefs">([\s\S]*?)<\/script>/);
+assert(!!prefs && !prefs[1].includes("booting"), "first paint script does not start the boot overlay");
+assert(prefs[1].includes("jeven-theme") && prefs[1].includes("jeven-matrix"), "theme and matrix preferences apply before paint");
 
 const requiredFiles = [
   "index.html",
@@ -62,6 +103,8 @@ const requiredFiles = [
   "intro.js",
   "matrix.js",
   "lang.js",
+  "theme.js",
+  "practice.js",
   "README.md",
   ".nojekyll",
   ".github/workflows/publish.yml"
@@ -157,6 +200,17 @@ if (talkRuntime.status !== 0) {
   fail.push("talk runtime initialization checks");
 } else {
   ok.push("talk runtime initialization checks");
+}
+
+for (const extra of ["practice-check.mjs", "theme-check.mjs"]) {
+  const run = spawnSync(process.execPath, [path.join(root, "qa", extra)], { encoding: "utf8" });
+  if (run.status !== 0) {
+    console.error(run.stdout);
+    console.error(run.stderr);
+    fail.push(extra);
+  } else {
+    ok.push(extra);
+  }
 }
 
 console.log("PASS " + ok.length);
