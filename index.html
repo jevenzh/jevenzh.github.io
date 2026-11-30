@@ -3,44 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" data-en="Jeven Zhang (张家伟) — Chengdu · AI Engineering Manager · AI agent architecture and hands-on development" data-zh="Jeven（张家伟）— 成都 · AI Engineering Manager · AI Agent 架构与 hands-on 开发" content="Jeven Zhang (张家伟) — Chengdu · AI Engineering Manager · AI agent architecture and hands-on development" />
+  <meta name="description" data-en="Jeven Zhang (张家伟) — Chengdu · AI Engineering Manager · enterprise agents, interactive primers, and open-source robotics" data-zh="Jeven（张家伟）— 成都 · AI Engineering Manager · 企业级智能体、交互指南与开源机器人" content="Jeven Zhang (张家伟) — Chengdu · AI Engineering Manager · enterprise agents, interactive primers, and open-source robotics" />
   <meta name="author" content="Jeven Zhang (张家伟)" />
   <title data-en="Jeven Zhang (张家伟)" data-zh="张家伟 · Jeven">Jeven Zhang (张家伟)</title>
-  <script>
+  <script id="course-redirect">
     (function () {
       try {
-        if (window.localStorage && window.localStorage.getItem("jeven-lang") === "zh") {
-          document.documentElement.lang = "zh-CN";
-          document.documentElement.classList.add("is-zh");
+        var loc = window.location;
+        if (!loc || !loc.hash) return;
+        var legacy = { "#outline": 1, "#academy": 1, "#atlas": 1, "#field": 1 };
+        if (legacy[loc.hash]) loc.replace("http://jevenzzh.tech/alongwater/" + loc.hash);
+      } catch (e) {}
+    })();
+  </script>
+  <script id="site-prefs">
+    (function () {
+      try {
+        var root = document.documentElement;
+        var store = window.localStorage;
+        if (!store) return;
+        if (store.getItem("jeven-theme") === "dark") root.classList.add("theme-dark");
+        if (store.getItem("jeven-matrix") === "1") root.classList.add("matrix-mode");
+        if (store.getItem("jeven-lang") === "zh") {
+          root.lang = "zh-CN";
+          root.classList.add("is-zh");
         }
       } catch (e) {}
-      var play = false;
-      try {
-        play = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-        if (play) {
-          try {
-            if (window.sessionStorage.getItem("jeven-boot-seen") === "1") play = false;
-          } catch (e) {}
-        }
-      } catch (e) {
-        play = false;
-      }
-      if (!play) return;
-      document.documentElement.classList.add("booting");
-      setTimeout(function () {
-        try {
-          if (!document.documentElement.classList.contains("booting")) return;
-          document.documentElement.classList.remove("booting");
-          var el = document.getElementById("boot-intro");
-          if (el) {
-            el.classList.add("is-done");
-            el.setAttribute("hidden", "");
-          }
-        } catch (e) {}
-      }, 10000);
     })();
   </script>
   <style>
+    html { background: #f4f1eb; color: #1c1915 }
+    html.theme-dark { background: #141311; color: #f4efe8 }
+    html.matrix-mode { background: #050805; color: #e9ffe9 }
     .boot-intro { display: none !important }
     html.booting .boot-intro:not(.is-done) { display: flex !important }
     html.booting,
@@ -51,13 +45,13 @@
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Playfair+Display:ital,wght@1,700&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Outfit:wght@500;600;700&family=Share+Tech+Mono&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=VT323&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div id="boot-intro" class="boot-intro" role="dialog" aria-modal="true" aria-labelledby="boot-skip-hint">
+  <div id="boot-intro" class="boot-intro" hidden role="dialog" aria-modal="true" aria-labelledby="boot-skip-hint">
     <div class="boot-intro-inner">
-      <p class="boot-kicker frame-label">┌─ matrix.boot ─┐</p>
+      <p class="boot-kicker">┌─ matrix.boot ─┐</p>
       <div id="boot-stream" class="boot-stream" aria-hidden="true"></div>
     </div>
     <p id="boot-skip-hint" class="boot-skip-hint">
@@ -68,30 +62,35 @@
 
   <a class="skip-link" href="#main"><span class="lang-en">Skip to content</span><span class="lang-zh">跳到正文</span></a>
   <canvas id="matrix" aria-hidden="true"></canvas>
-  <div class="page-vignette" aria-hidden="true"></div>
   <div class="page-scan" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="logo" href="#top" data-i18n-aria data-en="Back to top" data-zh="回到顶部" aria-label="Back to top">
-        <span class="led led-on" aria-hidden="true"></span>
-        <span class="logo-text">JEVEN</span>
+        <span class="logo-text">Jeven</span>
+        <span class="logo-sub">张家伟</span>
       </a>
       <div class="header-tools">
         <nav class="nav" data-i18n-aria data-en="Primary" data-zh="主导航" aria-label="Primary">
-          <a href="#about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a>
+          <a href="#primers"><span class="lang-en">Primers</span><span class="lang-zh">指南</span></a>
+          <a href="#practice"><span class="lang-en">Practice</span><span class="lang-zh">实践</span></a>
+          <a href="#lab"><span class="lang-en">Lab</span><span class="lang-zh">实验室</span></a>
           <a href="#experience"><span class="lang-en">Work</span><span class="lang-zh">经历</span></a>
-          <a href="#edu"><span class="lang-en">Education</span><span class="lang-zh">教育</span></a>
-          <a href="#side"><span class="lang-en">Side</span><span class="lang-zh">其他</span></a>
           <a href="#contact"><span class="lang-en">Contact</span><span class="lang-zh">联系</span></a>
         </nav>
         <div class="lang-switch" role="group" data-i18n-aria data-en="Language" data-zh="语言" aria-label="Language">
           <button type="button" class="lang-btn is-active" data-site-lang="en" aria-pressed="true">EN</button>
           <button type="button" class="lang-btn" data-site-lang="zh" aria-pressed="false">中文</button>
         </div>
-        <button type="button" class="rain-toggle" id="rain-toggle" aria-pressed="false" data-i18n-aria data-en="Pause the code rain" data-zh="暂停代码雨" aria-label="Pause the code rain">
-          <span class="rain-label-pause"><span class="lang-en">Pause rain</span><span class="lang-zh">暂停代码雨</span></span>
-          <span class="rain-label-resume" hidden><span class="lang-en">Resume rain</span><span class="lang-zh">恢复代码雨</span></span>
+        <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" data-i18n-aria data-en="Color theme" data-zh="颜色主题" aria-label="Color theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.4v1.6M8 13v1.6M1.4 8h1.6M13 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.2 1.6a5.6 5.6 0 1 0 5.2 7.6A4.6 4.6 0 0 1 9.2 1.6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <span class="visually-hidden lang-en">Color theme</span>
+          <span class="visually-hidden lang-zh">颜色主题</span>
+        </button>
+        <button type="button" class="matrix-btn" data-matrix-toggle aria-pressed="false" data-i18n-aria data-en="Matrix mode" data-zh="矩阵模式" aria-label="Matrix mode">
+          <span class="lang-en">Matrix</span>
+          <span class="lang-zh">矩阵</span>
         </button>
       </div>
     </div>
@@ -100,76 +99,488 @@
   <main id="main">
     <section id="top" class="hero">
       <div class="wrap hero-shell">
-
-
-        <div class="hero-grid">
-          <div class="hero-copy">
-        <div class="hero-mast">
-          <p class="hero-kicker"><span class="prompt">&gt;</span> identity<span class="cursor-blink">_</span></p>
-          <p class="hero-loc"><span class="lang-en">Chengdu · CN</span><span class="lang-zh">成都 · Chengdu · CN</span></p>
-          <h1 class="hero-name">
-            <span class="visually-hidden lang-en">Jeven Zhang, 张家伟</span>
-            <span class="visually-hidden lang-zh">张家伟, Jeven Zhang</span>
-            <span class="name-visual" aria-hidden="true">
-              <span class="name-primary lang-en" data-text="JEVEN">JEVEN</span>
-              <span class="name-family lang-en" data-text="ZHANG">ZHANG</span>
-              <span class="name-secondary lang-en">张家伟</span>
-              <span class="name-primary lang-zh" data-text="张家伟">张家伟</span>
-              <span class="name-secondary lang-zh">Jeven Zhang</span>
-            </span>
-          </h1>
-          <p class="hero-role"><span class="lang-en">AI Engineering Manager · Takeda</span><span class="lang-zh">AI Engineering Manager · 武田（Takeda）</span></p>
+        <div class="hero-copy">
+          <div class="hero-mast">
+            <p class="hero-kicker"><span class="lang-en">Chengdu · AI Engineering Manager</span><span class="lang-zh">成都 · AI Engineering Manager</span></p>
+            <h1 class="hero-name">
+              <span class="visually-hidden lang-en">Jeven Zhang, 张家伟</span>
+              <span class="visually-hidden lang-zh">张家伟, Jeven Zhang</span>
+              <span class="name-visual" aria-hidden="true">
+                <span class="name-primary lang-en">Jeven Zhang</span>
+                <span class="name-secondary lang-en">张家伟</span>
+                <span class="name-primary lang-zh">张家伟</span>
+                <span class="name-secondary lang-zh">Jeven Zhang</span>
+              </span>
+            </h1>
+            <p class="hero-role"><span class="lang-en">AI Engineering Manager · Enterprise Agents, Interactive Primers &amp; Open-Source Robotics · Chengdu</span><span class="lang-zh">AI Engineering Manager · 企业级智能体、交互指南与开源机器人 · 成都</span></p>
+          </div>
+          <p class="hero-lead lang-en">I build production agent systems under real compliance constraints, and I write colorful primers you can learn from in the browser — a lure-fishing field guide, and a biped robot you can print.</p>
+          <p class="hero-lead lang-zh">在真实合规约束下做能上线的 Agent 系统，也写可以在浏览器里学完的彩色指南：一路亚野外手册，一台可以自己打印的双足机器人。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#primers"><span class="lang-en">Open the primers</span><span class="lang-zh">打开指南</span></a>
+            <a class="btn btn-ghost" href="#practice"><span class="lang-en">AI engineering practice</span><span class="lang-zh">AI 工程实践</span></a>
+            <a class="text-btn" href="#experience"><span class="lang-en">Explore my work</span><span class="lang-zh">查看工作经历</span></a>
+            <button type="button" class="text-btn" id="talk-start" aria-controls="talk-dialog" aria-expanded="false">
+              <span class="lang-en">Start a conversation</span>
+              <span class="lang-zh">开始一段对话</span>
+            </button>
+            <h2 id="talk-heading" class="visually-hidden">talk with Jeven.</h2>
+          </div>
+          <p class="hero-links">
+            <a href="#about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a>
+            <a href="#lab"><span class="lang-en">Lab</span><span class="lang-zh">实验室</span></a>
+            <a href="mailto:jeven-z@hotmail.com">jeven-z@hotmail.com</a>
+            <a href="https://github.com/jevenzh" rel="noopener noreferrer">GitHub</a>
+          </p>
         </div>
-            <p class="hero-lead lang-en">Hands-on AI engineering manager building production agent systems. 9+ years in industrial AI (NLP / ASR / CV / LLM), taking research into production.</p>
-            <p class="hero-lead lang-zh">主做 AI Agent 系统架构与 hands-on 开发，工程管理亦负责、当前占比相对较小。9+ 年工业级 AI（NLP / ASR / CV / LLM），把研究做成可规模化的产品与可核对的业务结果。</p>
-            <div class="hero-actions">
-              <a class="hero-work-link" href="#experience"><span class="lang-en">Explore my work ↗</span><span class="lang-zh">查看工作经历 ↗</span></a>
-              <button type="button" class="boot-replay" id="boot-replay"><span class="lang-en">↻ Replay terminal intro</span><span class="lang-zh">↻ 重播终端入场</span></button>
+      </div>
+    </section>
+
+    <section id="primers" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-kicker"><span class="sec-num">01</span><span class="sec-name lang-en">Interactive Primers</span><span class="sec-name lang-zh">交互指南</span></p>
+          <h2 class="section-title lang-en">Learn a craft from scratch</h2>
+          <h2 class="section-title lang-zh">把一门手艺从零讲清楚</h2>
+          <p class="section-lead lang-en">Hands-on guides in the browser. The grid is ready for the next AI engineering primer.</p>
+          <p class="section-lead lang-zh">在浏览器里动手学。这个格子会继续接下一本 AI 工程指南。</p>
+        </header>
+        <div class="primer-grid">
+          <article class="primer-card">
+            <div class="primer-layout">
+              <a class="primer-cover" href="http://jevenzzh.tech/alongwater/" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                <svg viewBox="0 0 160 210" role="img">
+                  <title>Alongwater</title>
+                  <rect width="160" height="210" fill="#0f6e78"/>
+                  <path d="M0 132c18-10 28-10 46 0s28 10 46 0 28-10 46 0 22 8 22 8v70H0z" fill="#14858f"/>
+                  <path d="M0 150c20-8 30-8 48 0s28 8 46 0 26-8 46 0 20 6 20 6v54H0z" fill="#1aa0a4" opacity="0.85"/>
+                  <path d="M0 168c16-6 26-6 42 0s26 6 42 0 26-6 42 0 18 5 34 0v42H0z" fill="#d7f3ee" opacity="0.35"/>
+                  <path d="M78 46c18 8 28 22 24 36" fill="none" stroke="#f4efe8" stroke-width="2"/>
+                  <circle cx="104" cy="86" r="7" fill="#f7770f"/>
+                  <path d="M109 91c8 10 10 16 8 24" fill="none" stroke="#1c1915" stroke-width="1.6"/>
+                  <path d="M117 114c4 2 6 6 2 8" fill="none" stroke="#1c1915" stroke-width="1.6"/>
+                  <text x="16" y="40" fill="#f7f3ea" font-family="Outfit, sans-serif" font-size="22" font-weight="600">沿水</text>
+                  <text x="16" y="62" fill="#d7f3ee" font-family="IBM Plex Mono, monospace" font-size="11">ALONGWATER</text>
+                </svg>
+              </a>
+              <div class="primer-body">
+                <p class="badge-row">
+                  <span class="badge badge-live"><span class="lang-en">Live</span><span class="lang-zh">已上线</span></span>
+                </p>
+                <h3><a href="http://jevenzzh.tech/alongwater/" rel="noopener noreferrer">Alongwater / 沿水</a></h3>
+                <p class="lang-en">A 15-volume interactive Chinese lure-fishing field guide. Water, seasons, tackle, and the decisions you make on the bank.</p>
+                <p class="lang-zh">十五卷交互式中文路亚野外指南。水情、季节、装备，以及岸上要做的判断。</p>
+                <ul class="tag-list">
+                  <li><span class="lang-en">Field guide</span><span class="lang-zh">野外指南</span></li>
+                  <li><span class="lang-en">Lure fishing</span><span class="lang-zh">路亚</span></li>
+                  <li><span class="lang-en">15 volumes</span><span class="lang-zh">十五卷</span></li>
+                </ul>
+                <p class="primer-links">
+                  <a href="http://jevenzzh.tech/alongwater/" rel="noopener noreferrer"><span class="lang-en">Open the guide</span><span class="lang-zh">打开指南</span></a>
+                </p>
+              </div>
             </div>
-            <div class="hero-skills">
-              <p class="chip-head">&gt; ls ./skills/</p>
-              <ul class="about-chips" data-i18n-aria data-en="Skills" data-zh="技能关键词" aria-label="Skills">
-                <li>AI Agent</li>
-                <li>MCP / A2A</li>
-                <li>LLM / VLM</li>
-                <li>RAG</li>
-                <li>Azure</li>
-                <li>Next.js / TS</li>
-                <li>Power Platform</li>
-                <li>MLOps</li>
-                <li>PyTorch</li>
-                <li>Python / C++</li>
-                <li>Docker / K8s</li>
-                <li><span class="lang-en">Leadership</span><span class="lang-zh">团队领导</span></li>
+          </article>
+
+          <article class="primer-card">
+            <div class="primer-layout">
+              <a class="primer-cover" href="https://github.com/apirrone/Open_Duck_Mini" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                <svg viewBox="0 0 160 210" role="img">
+                  <title>OpenDuck Mini</title>
+                  <rect width="160" height="210" fill="#f6f1e7"/>
+                  <rect x="0" y="0" width="8" height="210" fill="#ea6a28"/>
+                  <ellipse cx="86" cy="108" rx="36" ry="26" fill="#fffdf8" stroke="#1c1915" stroke-width="2"/>
+                  <circle cx="112" cy="86" r="16" fill="#fffdf8" stroke="#1c1915" stroke-width="2"/>
+                  <path d="M126 84h16l-6 8h-10z" fill="#f7770f" stroke="#1c1915" stroke-width="1.4"/>
+                  <circle cx="116" cy="82" r="1.6" fill="#1c1915"/>
+                  <path d="M70 132l-6 28M102 132l8 28" fill="none" stroke="#1c1915" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M58 160h16M104 160h16" fill="none" stroke="#ea6a28" stroke-width="3" stroke-linecap="round"/>
+                  <text x="16" y="42" fill="#1c1915" font-family="Outfit, sans-serif" font-size="16" font-weight="600">OpenDuck</text>
+                  <text x="16" y="60" fill="#8a8378" font-family="IBM Plex Mono, monospace" font-size="11">MINI · DRAFT</text>
+                </svg>
+              </a>
+              <div class="primer-body">
+                <p class="badge-row">
+                  <span class="badge"><span class="lang-en">Draft</span><span class="lang-zh">草稿</span></span>
+                  <span class="badge"><span class="lang-en">Coming soon</span><span class="lang-zh">即将推出</span></span>
+                </p>
+                <h3><a href="https://github.com/apirrone/Open_Duck_Mini" rel="noopener noreferrer">OpenDuck Mini</a></h3>
+                <p class="lang-en">A build-from-scratch guide for the open-source bipedal robot, in the Open Duck Mini and MicroDuck lineage: 3D printing, BOM, wiring, calibration, and RL policy deployment.</p>
+                <p class="lang-zh">面向开源双足机器人 Open Duck Mini（及 MicroDuck 谱系）的从零搭建指南：3D 打印、物料清单、接线、标定，以及强化学习策略部署。</p>
+                <ul class="tag-list">
+                  <li><span class="lang-en">3D printing</span><span class="lang-zh">3D 打印</span></li>
+                  <li>BOM</li>
+                  <li><span class="lang-en">RL policy</span><span class="lang-zh">强化学习</span></li>
+                </ul>
+                <p class="primer-links">
+                  <a href="https://github.com/apirrone/Open_Duck_Mini" rel="noopener noreferrer"><span class="lang-en">Robot repository</span><span class="lang-zh">机器人仓库</span></a>
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="practice" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-kicker"><span class="sec-num">02</span><span class="sec-name lang-en">What I build</span><span class="sec-name lang-zh">我在造的系统</span></p>
+          <h2 class="section-title lang-en">AI Engineering in Practice</h2>
+          <h2 class="section-title lang-zh">AI 工程实践</h2>
+          <p class="section-lead lang-en">Five architectural bets that separate prototypes from enterprise production.</p>
+          <p class="section-lead lang-zh">把原型推进到企业级生产的五个核心工程判断。</p>
+        </header>
+
+        <div class="pillar-tabs" role="tablist" data-i18n-aria data-en="AI engineering pillars" data-zh="AI 工程五个维度" aria-label="AI engineering pillars">
+          <button type="button" role="tab" id="tab-llm" aria-controls="panel-llm" aria-selected="true" tabindex="0"><span class="tab-num">01</span><span class="lang-en">LLMs</span><span class="lang-zh">大语言模型</span></button>
+          <button type="button" role="tab" id="tab-rag" aria-controls="panel-rag" aria-selected="false" tabindex="-1"><span class="tab-num">02</span><span class="lang-en">RAG</span><span class="lang-zh">检索增强生成</span></button>
+          <button type="button" role="tab" id="tab-agents" aria-controls="panel-agents" aria-selected="false" tabindex="-1"><span class="tab-num">03</span><span class="lang-en">Agents</span><span class="lang-zh">智能体系统</span></button>
+          <button type="button" role="tab" id="tab-evals" aria-controls="panel-evals" aria-selected="false" tabindex="-1"><span class="tab-num">04</span><span class="lang-en">Evals</span><span class="lang-zh">评测与可观测性</span></button>
+          <button type="button" role="tab" id="tab-tune" aria-controls="panel-tune" aria-selected="false" tabindex="-1"><span class="tab-num">05</span><span class="lang-en">Fine-tuning</span><span class="lang-zh">微调与推理</span></button>
+        </div>
+
+        <div class="pillar-panel" id="panel-llm" role="tabpanel" aria-labelledby="tab-llm">
+          <div class="pillar-split">
+            <div>
+              <p class="pillar-kicker"><span class="lang-en">01 · LLMs</span><span class="lang-zh">01 · 大语言模型</span></p>
+              <p class="thesis lang-en">Treat LLMs as probabilistic compute components, not knowledge bases.</p>
+              <p class="thesis lang-zh">把 LLM 当作概率计算组件，而不是知识库。</p>
+              <ul class="points lang-en">
+                <li>Design for nondeterminism from day one: enforce structured outputs, low temperature for deterministic paths, and explicit "I don't know" fallbacks.</li>
+                <li>Budget the context window aggressively—stateless calls mean every turn pays in latency, cost, KV-cache memory, and middle-context degradation.</li>
+                <li>Ground answers in retrieved facts and schemas rather than relying on parametric memory.</li>
+              </ul>
+              <ul class="points lang-zh">
+                <li>从第一天起按“非确定性”设计系统：事实与代码路径用低温度、强约束结构化输出，并允许模型明确拒答。</li>
+                <li>严格管理上下文预算——模型跨调用无状态，冗余上下文会同时放大延迟、token 成本、KV Cache 显存占用与中段信息遗漏。</li>
+                <li>优先通过外部事实与输入约束来接地（grounding），而不是赌参数记忆。</li>
+              </ul>
+            </div>
+            <div class="widget" id="temp-widget">
+              <h3><span class="lang-en">Temperature</span><span class="lang-zh">温度</span></h3>
+              <p class="widget-note lang-en">Next-token probabilities for the prompt. Low temperature peaks on blue; high temperature flattens the tail. The leftover 7% is the rest of the vocabulary.</p>
+              <p class="widget-note lang-zh">提示词的下一个词概率。低温时 blue 占优，高温时尾部变平。剩下的 7% 是词表里的其他词。</p>
+              <p class="temp-prompt"><span class="lang-en">The sky is</span><span class="lang-zh">The sky is</span> <em id="temp-value">1.00</em></p>
+              <label class="slider-label" for="temp-slider">
+                <span class="lang-en">Temperature</span><span class="lang-zh">温度</span>
+              </label>
+              <input id="temp-slider" type="range" min="0.1" max="2" step="0.05" value="1" aria-valuemin="0.1" aria-valuemax="2" aria-valuenow="1" />
+              <ul class="temp-bars">
+                <li class="temp-row" data-token="blue"><span class="temp-label">blue</span><span class="temp-track"><span class="temp-fill" data-fill="blue"></span></span><span class="temp-pct" data-pct="blue">62%</span></li>
+                <li class="temp-row" data-token="clear"><span class="temp-label">clear</span><span class="temp-track"><span class="temp-fill" data-fill="clear"></span></span><span class="temp-pct" data-pct="clear">15%</span></li>
+                <li class="temp-row" data-token="dark"><span class="temp-label">dark</span><span class="temp-track"><span class="temp-fill" data-fill="dark"></span></span><span class="temp-pct" data-pct="dark">9%</span></li>
+                <li class="temp-row" data-token="cloudy"><span class="temp-label">cloudy</span><span class="temp-track"><span class="temp-fill" data-fill="cloudy"></span></span><span class="temp-pct" data-pct="cloudy">6%</span></li>
+                <li class="temp-row" data-token="falling"><span class="temp-label">falling</span><span class="temp-track"><span class="temp-fill" data-fill="falling"></span></span><span class="temp-pct" data-pct="falling">1%</span></li>
+                <li class="temp-row" data-token="other"><span class="temp-label"><span class="lang-en">other</span><span class="lang-zh">其他</span></span><span class="temp-track"><span class="temp-fill" data-fill="other"></span></span><span class="temp-pct" data-pct="other">7%</span></li>
               </ul>
             </div>
           </div>
-
-          <div class="talk-stage" id="talk-root">
-            <p class="talk-kicker"><span class="lang-en">preset dialogue</span><span class="lang-zh">预设对话</span></p>
-            <h2 class="talk-heading" id="talk-heading"><span>talk</span> <span>with</span> <span>Jeven.</span></h2>
-            <canvas id="talk-particles" aria-hidden="true"></canvas>
-            <button type="button" class="talk-start" id="talk-start" aria-controls="talk-dialog" aria-expanded="false">
-              <span class="lang-en">&gt; START A CONVERSATION</span>
-              <span class="lang-zh">&gt; 开始一段对话</span>
-            </button>
-          </div>
         </div>
 
-        <nav class="hero-rail" data-i18n-aria data-en="Sections" data-zh="章节" aria-label="Sections">
-          <a href="#about"><span>01</span><span class="lang-en">About</span><span class="lang-zh">关于</span><span class="rail-mode lang-en">dossier</span><span class="rail-mode lang-zh">档案</span></a>
-          <a href="#experience"><span>02</span><span class="lang-en">Work</span><span class="lang-zh">经历</span><span class="rail-mode lang-en">system log</span><span class="rail-mode lang-zh">系统日志</span></a>
-          <a href="#edu"><span>03</span><span class="lang-en">Education</span><span class="lang-zh">教育</span><span class="rail-mode lang-en">records</span><span class="rail-mode lang-zh">记录</span></a>
-          <a href="#side"><span>04</span><span class="lang-en">Side</span><span class="lang-zh">其他</span><span class="rail-mode lang-en">notes</span><span class="rail-mode lang-zh">备注</span></a>
-          <a href="#contact"><span>05</span><span class="lang-en">Contact</span><span class="lang-zh">联系</span><span class="rail-mode lang-en">uplink</span><span class="rail-mode lang-zh">联络</span></a>
-        </nav>
+        <div class="pillar-panel" id="panel-rag" role="tabpanel" aria-labelledby="tab-rag" hidden>
+          <p class="pillar-kicker"><span class="lang-en">02 · RAG</span><span class="lang-zh">02 · 检索增强生成</span></p>
+          <p class="thesis lang-en">Most enterprise RAG failures are ingestion and retrieval bugs, not generation bugs.</p>
+          <p class="thesis lang-zh">绝大多数企业级 RAG 问题出在文档解析与检索，而不是生成。</p>
+          <ul class="points lang-en">
+            <li>Fix the upstream pipeline first: complex PDFs and tables need reliable OCR / VLM parsing and structure-aware chunking with source provenance.</li>
+            <li>Pair vector search with lexical matching (BM25) and a reranker—semantic similarity alone misses exact product codes, IDs, and domain terms.</li>
+            <li>Measure and debug retrieval recall independently before tuning a single generation prompt.</li>
+          </ul>
+          <ul class="points lang-zh">
+            <li>先把上游做扎实：复杂文档和表格需要可靠的 OCR / VLM 解析、按语义边界切块，并为每个片段保留可追溯来源。</li>
+            <li>采用混合检索（向量 + BM25）加精排（reranker）——纯向量检索容易漏掉精确编号、专有名词和业务代码。</li>
+            <li>在调任何生成提示词之前，先独立评测并排障检索召回。</li>
+          </ul>
+          <figure class="flow">
+            <svg class="flow-svg" viewBox="0 0 920 196" aria-hidden="true">
+              <defs>
+                <marker id="rag-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="currentColor"/></marker>
+              </defs>
+              <text class="kicker lang-en" x="16" y="22">INDEX ONCE</text>
+              <text class="kicker lang-zh" x="16" y="22">一次索引</text>
+              <rect class="node" x="16" y="36" width="180" height="46" rx="12"/>
+              <rect class="node" x="246" y="36" width="180" height="46" rx="12"/>
+              <rect class="node" x="476" y="36" width="180" height="46" rx="12"/>
+              <rect class="node node-hot" x="706" y="36" width="180" height="46" rx="12"/>
+              <text class="lang-en" x="106" y="64" text-anchor="middle">Documents</text>
+              <text class="lang-zh" x="106" y="64" text-anchor="middle">文档</text>
+              <text class="lang-en" x="336" y="64" text-anchor="middle">Chunks</text>
+              <text class="lang-zh" x="336" y="64" text-anchor="middle">切块</text>
+              <text class="lang-en" x="566" y="64" text-anchor="middle">Embeddings</text>
+              <text class="lang-zh" x="566" y="64" text-anchor="middle">嵌入</text>
+              <text class="lang-en" x="796" y="64" text-anchor="middle">Vector DB</text>
+              <text class="lang-zh" x="796" y="64" text-anchor="middle">向量库</text>
+              <path class="edge" d="M196 59 H246" marker-end="url(#rag-arrow)"/>
+              <path class="edge" d="M426 59 H476" marker-end="url(#rag-arrow)"/>
+              <path class="edge" d="M656 59 H706" marker-end="url(#rag-arrow)"/>
+              <text class="kicker lang-en" x="16" y="112">ANSWER EVERY QUESTION</text>
+              <text class="kicker lang-zh" x="16" y="112">每次提问</text>
+              <rect class="node" x="16" y="124" width="180" height="46" rx="12"/>
+              <rect class="node node-hot" x="246" y="124" width="180" height="46" rx="12"/>
+              <rect class="node" x="476" y="124" width="180" height="46" rx="12"/>
+              <rect class="node" x="706" y="124" width="180" height="46" rx="12"/>
+              <text class="lang-en" x="106" y="152" text-anchor="middle">Question</text>
+              <text class="lang-zh" x="106" y="152" text-anchor="middle">问题</text>
+              <text class="lang-en" x="336" y="152" text-anchor="middle">Search</text>
+              <text class="lang-zh" x="336" y="152" text-anchor="middle">检索</text>
+              <text class="lang-en" x="566" y="152" text-anchor="middle">Chunks + question</text>
+              <text class="lang-zh" x="566" y="152" text-anchor="middle">片段 + 问题</text>
+              <text class="lang-en" x="796" y="152" text-anchor="middle">LLM writes</text>
+              <text class="lang-zh" x="796" y="152" text-anchor="middle">模型作答</text>
+              <path class="edge" d="M196 147 H246" marker-end="url(#rag-arrow)"/>
+              <path class="edge" d="M426 147 H476" marker-end="url(#rag-arrow)"/>
+              <path class="edge" d="M656 147 H706" marker-end="url(#rag-arrow)"/>
+              <path class="edge" d="M796 82 V108 H336 V124" marker-end="url(#rag-arrow)"/>
+            </svg>
+            <div class="flow-fallback">
+              <p class="flow-rowlabel"><span class="lang-en">Index once</span><span class="lang-zh">一次索引</span></p>
+              <ol>
+                <li><span class="node-chip"><span class="lang-en">Documents</span><span class="lang-zh">文档</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></li>
+                <li><span class="node-chip"><span class="lang-en">Chunks</span><span class="lang-zh">切块</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></li>
+                <li><span class="node-chip"><span class="lang-en">Embeddings</span><span class="lang-zh">嵌入</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></li>
+                <li><span class="node-chip is-hot"><span class="lang-en">Vector DB</span><span class="lang-zh">向量库</span></span></li>
+              </ol>
+              <p class="flow-rowlabel"><span class="lang-en">Answer every question</span><span class="lang-zh">每次提问</span></p>
+              <ol>
+                <li><span class="node-chip"><span class="lang-en">Question</span><span class="lang-zh">问题</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></li>
+                <li><span class="node-chip is-hot"><span class="lang-en">Search</span><span class="lang-zh">检索</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></li>
+                <li><span class="node-chip"><span class="lang-en">Chunks + question</span><span class="lang-zh">片段 + 问题</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></li>
+                <li><span class="node-chip"><span class="lang-en">LLM writes</span><span class="lang-zh">模型作答</span></span></li>
+              </ol>
+            </div>
+            <figcaption class="figcaption"><span class="lang-en">Index once, then search that index for every question.</span><span class="lang-zh">索引只建一次，之后每个问题都去检索它。</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="pillar-panel" id="panel-agents" role="tabpanel" aria-labelledby="tab-agents" hidden>
+          <div class="pillar-split">
+            <div>
+              <p class="pillar-kicker"><span class="lang-en">03 · Agents</span><span class="lang-zh">03 · 智能体系统</span></p>
+              <p class="thesis lang-en">Default to deterministic workflows; reach for agents only when the path genuinely cannot be planned ahead.</p>
+              <p class="thesis lang-zh">默认用确定性工作流；只有在执行路径无法预先编排时，才引入 Agent。</p>
+              <ul class="points lang-en">
+                <li>Keep tool surfaces small, sharply described, and typed—standardizing integrations through MCP beats wiring dozens of overlapping ad-hoc tools.</li>
+                <li>Compounding step errors kill long loops; bound agent autonomy with short horizons, intermediate verification, and explicit orchestration checkpoints.</li>
+                <li>Treat prompt injection as a first-class security threat: enforce least privilege, OAuth/OIDC OBO identity propagation, and human approval gates before consequential actions.</li>
+              </ul>
+              <ul class="points lang-zh">
+                <li>工具面要少而精、定义清晰且强类型——通过 MCP 标准化接入，远比堆砌几十个边界模糊的工具稳健。</li>
+                <li>多步执行存在误差复利：缩短任务链、在关键节点加入校验与显式编排，控制长循环失控。</li>
+                <li>把提示词注入当成头号安全风险：坚持最小权限、基于 OAuth/OIDC OBO 透传用户身份，并在高风险写操作前设置人工确认门禁。</li>
+              </ul>
+            </div>
+            <div class="stack">
+              <div class="widget">
+                <h3><span class="lang-en">Workflow or agent</span><span class="lang-zh">工作流还是智能体</span></h3>
+                <div class="seg" id="path-switch" role="group" data-i18n-aria data-en="Workflow or agent" data-zh="工作流还是智能体" aria-label="Workflow or agent">
+                  <button type="button" data-path="workflow" aria-pressed="true"><span class="lang-en">Workflow</span><span class="lang-zh">工作流</span></button>
+                  <button type="button" data-path="agent" aria-pressed="false"><span class="lang-en">Agent</span><span class="lang-zh">智能体</span></button>
+                </div>
+                <p class="path-note lang-en" data-path-note="workflow">The path is drawn before it runs. Same steps, same order, easy to test.</p>
+                <p class="path-note lang-zh" data-path-note="workflow" hidden>路径在运行前已经排好。步骤固定，顺序固定，容易测试。</p>
+                <p class="path-note lang-en" data-path-note="agent" hidden>The model picks the next tool. Use this only when the path cannot be planned, and keep the horizon short.</p>
+                <p class="path-note lang-zh" data-path-note="agent" hidden>由模型选择下一步工具。只在路径无法预先编排时使用，并且把步数压短。</p>
+                <label class="slider-label" for="rel-p"><span class="lang-en">Step success</span><span class="lang-zh">单步成功率</span> <span id="rel-p-label">95%</span></label>
+                <input id="rel-p" type="range" min="0.8" max="0.99" step="0.01" value="0.95" />
+                <label class="slider-label" for="rel-n"><span class="lang-en">Steps</span><span class="lang-zh">步数</span> <span id="rel-n-label">10</span></label>
+                <input id="rel-n" type="range" min="1" max="20" step="1" value="10" />
+                <p class="rel-readout" id="rel-out">95%^10 = 59.9%</p>
+                <p class="widget-note lang-en">Ten steps at 95% compound to about 60% (p^n). That is why long loops need checkpoints.</p>
+                <p class="widget-note lang-zh">95% 的成功率走 10 步，大约只剩 60%（p^n）。所以长循环必须有检查点。</p>
+              </div>
+            </div>
+          </div>
+          <figure class="flow">
+            <svg class="flow-svg" viewBox="0 0 920 188" aria-hidden="true">
+              <defs>
+                <marker id="agent-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="currentColor"/></marker>
+              </defs>
+              <rect class="node" x="16" y="28" width="180" height="50" rx="12"/>
+              <rect class="node node-hot" x="246" y="28" width="180" height="50" rx="12"/>
+              <rect class="node" x="476" y="28" width="180" height="50" rx="12"/>
+              <rect class="node" x="706" y="28" width="180" height="50" rx="12"/>
+              <text class="lang-en" x="106" y="58" text-anchor="middle">Goal</text>
+              <text class="lang-zh" x="106" y="58" text-anchor="middle">目标</text>
+              <text class="lang-en" x="336" y="58" text-anchor="middle">LLM decides</text>
+              <text class="lang-zh" x="336" y="58" text-anchor="middle">模型决策</text>
+              <text class="lang-en" x="566" y="58" text-anchor="middle">Tool runs</text>
+              <text class="lang-zh" x="566" y="58" text-anchor="middle">工具执行</text>
+              <text class="lang-en" x="796" y="58" text-anchor="middle">Result</text>
+              <text class="lang-zh" x="796" y="58" text-anchor="middle">结果</text>
+              <path class="edge" d="M196 53 H246" marker-end="url(#agent-arrow)"/>
+              <path class="edge" d="M426 53 H476" marker-end="url(#agent-arrow)"/>
+              <path class="edge" d="M656 53 H706" marker-end="url(#agent-arrow)"/>
+              <path class="edge" d="M796 78 C796 150, 336 150, 336 78" marker-end="url(#agent-arrow)"/>
+              <text class="kicker lang-en" x="500" y="132">LOOP</text>
+              <text class="kicker lang-zh" x="500" y="132">循环</text>
+              <rect class="node node-hot" x="706" y="118" width="180" height="46" rx="12"/>
+              <text class="lang-en" x="796" y="146" text-anchor="middle">Done</text>
+              <text class="lang-zh" x="796" y="146" text-anchor="middle">完成</text>
+              <path class="edge" d="M796 78 V118" marker-end="url(#agent-arrow)"/>
+            </svg>
+            <div class="flow-fallback">
+              <p class="flow-rowlabel"><span class="lang-en">Model in a loop</span><span class="lang-zh">模型在循环里</span></p>
+              <ol>
+                <li><span class="node-chip"><span class="lang-en">Goal</span><span class="lang-zh">目标</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></li>
+                <li><span class="node-chip is-hot"><span class="lang-en">LLM decides</span><span class="lang-zh">模型决策</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></li>
+                <li><span class="node-chip"><span class="lang-en">Tool runs</span><span class="lang-zh">工具执行</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></li>
+                <li><span class="node-chip"><span class="lang-en">Result</span><span class="lang-zh">结果</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></li>
+                <li><span class="node-chip is-hot"><span class="lang-en">Done</span><span class="lang-zh">完成</span></span></li>
+              </ol>
+            </div>
+            <figcaption class="figcaption"><span class="lang-en">Goal, decide, tool, result — then loop, or stop.</span><span class="lang-zh">目标、决策、工具、结果，然后循环，或者停止。</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="pillar-panel" id="panel-evals" role="tabpanel" aria-labelledby="tab-evals" hidden>
+          <p class="pillar-kicker"><span class="lang-en">04 · Evals</span><span class="lang-zh">04 · 评测与可观测性</span></p>
+          <p class="thesis lang-en">Shipping without evals is guessing; production observability turns failures into permanent regression tests.</p>
+          <p class="thesis lang-zh">没有评测的迭代只是盲猜；生产可观测性是持续回归的起点。</p>
+          <ul class="points lang-en">
+            <li>Start small with real failure cases from production and UAT rather than synthetic benchmarks, and lock every incident into the eval set.</li>
+            <li>Run deterministic code checks first (schema validity, citation grounding, unit assertions); reserve LLM-as-judge for open-ended quality and calibrate it against human review.</li>
+            <li>Score RAG retrieval and generation separately, and instrument every call with OpenTelemetry to track latency, token cost, user signals, and live guardrails.</li>
+          </ul>
+          <ul class="points lang-zh">
+            <li>评测集从真实生产失败案例和 UAT 边界场景起步，不必一开始追求海量合成数据，每次线上问题都沉淀为回归用例。</li>
+            <li>能用代码判定的先用代码（JSON 校验、引用核验、规则断言），开放式质量再交给 LLM-as-judge，并定期与人工评分校准。</li>
+            <li>RAG 的检索与生成必须拆开打分；同时用 OpenTelemetry 追踪每次调用的延迟、成本、用户反馈与线上护栏。</li>
+          </ul>
+          <figure class="flow">
+            <svg class="flow-svg" viewBox="0 0 920 200" aria-hidden="true">
+              <defs>
+                <marker id="eval-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="currentColor"/></marker>
+              </defs>
+              <rect class="node" x="16" y="24" width="180" height="50" rx="12"/>
+              <rect class="node" x="236" y="24" width="180" height="50" rx="12"/>
+              <rect class="node" x="456" y="24" width="180" height="50" rx="12"/>
+              <rect class="node node-hot" x="676" y="24" width="200" height="50" rx="12"/>
+              <text class="lang-en" x="106" y="54" text-anchor="middle">Change</text>
+              <text class="lang-zh" x="106" y="54" text-anchor="middle">改动</text>
+              <text class="lang-en" x="326" y="54" text-anchor="middle">Run eval set</text>
+              <text class="lang-zh" x="326" y="54" text-anchor="middle">跑评测集</text>
+              <text class="lang-en" x="546" y="54" text-anchor="middle">Score</text>
+              <text class="lang-zh" x="546" y="54" text-anchor="middle">打分</text>
+              <text class="lang-en" x="776" y="54" text-anchor="middle">Better than last?</text>
+              <text class="lang-zh" x="776" y="54" text-anchor="middle">比上一版好？</text>
+              <path class="edge" d="M196 49 H236" marker-end="url(#eval-arrow)"/>
+              <path class="edge" d="M416 49 H456" marker-end="url(#eval-arrow)"/>
+              <path class="edge" d="M636 49 H676" marker-end="url(#eval-arrow)"/>
+              <rect class="node node-hot" x="520" y="120" width="160" height="46" rx="12"/>
+              <rect class="node" x="720" y="120" width="160" height="46" rx="12"/>
+              <text class="lang-en" x="600" y="148" text-anchor="middle">Yes · ship</text>
+              <text class="lang-zh" x="600" y="148" text-anchor="middle">是 · 上线</text>
+              <text class="lang-en" x="800" y="148" text-anchor="middle">No · fix</text>
+              <text class="lang-zh" x="800" y="148" text-anchor="middle">否 · 返工</text>
+              <path class="edge" d="M740 74 V100 H600 V120" marker-end="url(#eval-arrow)"/>
+              <path class="edge" d="M812 74 V120" marker-end="url(#eval-arrow)"/>
+            </svg>
+            <div class="flow-fallback">
+              <p class="flow-rowlabel"><span class="lang-en">Eval loop</span><span class="lang-zh">评测循环</span></p>
+              <ol>
+                <li><span class="node-chip"><span class="lang-en">Change</span><span class="lang-zh">改动</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></li>
+                <li><span class="node-chip"><span class="lang-en">Run eval set</span><span class="lang-zh">跑评测集</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></li>
+                <li><span class="node-chip"><span class="lang-en">Score</span><span class="lang-zh">打分</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></li>
+                <li><span class="node-chip is-hot"><span class="lang-en">Better?</span><span class="lang-zh">更好？</span></span></li>
+                <li><span class="node-chip is-hot"><span class="lang-en">Ship</span><span class="lang-zh">上线</span></span></li>
+                <li><span class="node-chip"><span class="lang-en">Fix</span><span class="lang-zh">返工</span></span></li>
+              </ol>
+            </div>
+            <figcaption class="figcaption"><span class="lang-en">Change, score, compare with the last version. Ship only when it wins.</span><span class="lang-zh">改动、打分、和上一版比。只有更好才上线。</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="pillar-panel" id="panel-tune" role="tabpanel" aria-labelledby="tab-tune" hidden>
+          <p class="pillar-kicker"><span class="lang-en">05 · Fine-tuning &amp; inference</span><span class="lang-zh">05 · 微调与推理优化</span></p>
+          <p class="thesis lang-en">Climb the optimization ladder in order—prompt first, RAG for knowledge, fine-tune only for narrow behavior or format—and engineer inference where the real spend lives.</p>
+          <p class="thesis lang-zh">严格按阶梯优化——先提示词、再 RAG 补知识、最后才微调；真正的长期账单在推理侧。</p>
+          <ul class="points lang-en">
+            <li>Fine-tuning is a poor way to inject changing facts; use LoRA or distillation when you need consistent style, strict formatting, or a smaller model doing a narrow job cheaper.</li>
+            <li>Manage inference around the two metrics users actually feel: TTFT and throughput, trading batching, quantization, and vLLM/PagedAttention memory efficiency against latency SLAs.</li>
+            <li>Cut cost before sacrificing quality: enable prompt caching on fixed prefixes, route simple tasks to smaller models, trim verbose I/O, and stream responses.</li>
+          </ul>
+          <ul class="points lang-zh">
+            <li>不要靠微调灌输高频变化的事实；只在需要稳定风格、严格格式，或用 LoRA / 蒸馏把窄任务迁到小模型降本时才微调。</li>
+            <li>推理优化围绕两个核心指标展开：首字延迟（TTFT）与吞吐量，结合 vLLM / PagedAttention、量化与批处理在延迟 SLA 和成本间取舍。</li>
+            <li>降本先于降质：固定前缀做 Prompt Caching、按任务难度做大小模型路由、精简输入输出并开启流式返回。</li>
+          </ul>
+          <figure class="flow">
+            <svg class="flow-svg" viewBox="0 0 920 150" aria-hidden="true">
+              <defs>
+                <marker id="tune-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="currentColor"/></marker>
+              </defs>
+              <rect class="node node-hot" x="16" y="28" width="250" height="78" rx="14"/>
+              <rect class="node" x="334" y="28" width="250" height="78" rx="14"/>
+              <rect class="node" x="652" y="28" width="250" height="78" rx="14"/>
+              <text class="lang-en" x="141" y="58" text-anchor="middle">1 · Prompting</text>
+              <text class="lang-zh" x="141" y="58" text-anchor="middle">1 · 提示词</text>
+              <text class="sub lang-en" x="141" y="82" text-anchor="middle">try first</text>
+              <text class="sub lang-zh" x="141" y="82" text-anchor="middle">先试</text>
+              <text class="lang-en" x="459" y="58" text-anchor="middle">2 · RAG</text>
+              <text class="lang-zh" x="459" y="58" text-anchor="middle">2 · RAG</text>
+              <text class="sub lang-en" x="459" y="82" text-anchor="middle">adds knowledge</text>
+              <text class="sub lang-zh" x="459" y="82" text-anchor="middle">补知识</text>
+              <text class="lang-en" x="777" y="58" text-anchor="middle">3 · Fine-tuning</text>
+              <text class="lang-zh" x="777" y="58" text-anchor="middle">3 · 微调</text>
+              <text class="sub lang-en" x="777" y="82" text-anchor="middle">changes behavior</text>
+              <text class="sub lang-zh" x="777" y="82" text-anchor="middle">改行为</text>
+              <path class="edge" d="M266 67 H334" marker-end="url(#tune-arrow)"/>
+              <path class="edge" d="M584 67 H652" marker-end="url(#tune-arrow)"/>
+            </svg>
+            <div class="flow-fallback">
+              <p class="flow-rowlabel"><span class="lang-en">Climb only when you have to</span><span class="lang-zh">不到必要不往上爬</span></p>
+              <ol>
+                <li><span class="node-chip is-hot"><span class="lang-en">1 · Prompting</span><span class="lang-zh">1 · 提示词</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></li>
+                <li><span class="node-chip"><span class="lang-en">2 · RAG</span><span class="lang-zh">2 · RAG</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></li>
+                <li><span class="node-chip"><span class="lang-en">3 · Fine-tuning</span><span class="lang-zh">3 · 微调</span></span></li>
+              </ol>
+            </div>
+            <figcaption class="figcaption"><span class="lang-en">Prompt, then RAG, then fine-tune. The lasting bill is inference.</span><span class="lang-zh">先提示词，再 RAG，最后才微调。长期账单在推理。</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="lab" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-kicker"><span class="sec-num">03</span><span class="sec-name lang-en">Lab</span><span class="sec-name lang-zh">实验室</span></p>
+          <h2 class="section-title lang-en">Selected projects</h2>
+          <h2 class="section-title lang-zh">挑出来的项目</h2>
+        </header>
+        <div class="project-grid">
+          <article class="project-card">
+            <p class="badge-row">
+              <span class="badge"><span class="lang-en">Early</span><span class="lang-zh">早期</span></span>
+              <span class="badge badge-live"><span class="lang-en">Active</span><span class="lang-zh">进行中</span></span>
+            </p>
+            <h3><a href="https://github.com/nomi-bot/agent-voice-interface" rel="noopener noreferrer">Agent Voice Interface</a></h3>
+            <p class="lang-en">AVI, short for Agent Voice Interface. Early and active: a spoken front end for a tool-using agent, not a finished product.</p>
+            <p class="lang-zh">AVI，Agent Voice Interface 的缩写。早期、仍在做：给会用工具的 Agent 一个说话的入口，还不是成品。</p>
+          </article>
+          <article class="project-card">
+            <p class="badge-row"><span class="badge"><span class="lang-en">Early</span><span class="lang-zh">早期</span></span></p>
+            <h3><a href="https://rockbarra.com/" rel="noopener noreferrer">Rockbarra</a></h3>
+            <p class="lang-en">Non-market strategic education, plus geopolitical risk intelligence and contingency advisory. Still early. I am a co-founder.</p>
+            <p class="lang-zh">非市场战略教育，以及地缘政治风险情报与预案咨询。仍在早期。我是联合创始人。</p>
+          </article>
+          <article class="project-card">
+            <p class="badge-row"><span class="badge"><span class="lang-en">Lab</span><span class="lang-zh">实验室</span></span></p>
+            <h3>FarmBot</h3>
+            <p class="lang-en">Open-source CNC farming in the lab: a gantry, swappable tools, and plant-level sensing. Hardware notes beside the robotics primer — not a product launch, and no private metrics.</p>
+            <p class="lang-zh">实验室里的开源数控种植：龙门架、可换工具、单株感知。和机器人指南放在一起的硬件笔记，不是产品发布，也没有未公开的指标。</p>
+          </article>
+        </div>
+        <p class="also lang-en">Also: I ride to clear my head, around Chengdu and a little farther, and I like self-hosted services I can reproduce.</p>
+        <p class="also lang-zh">另外：骑行用来换脑子，成都周边和更远一点的路；也喜欢自己能复现的 self-hosting。</p>
       </div>
     </section>
 
     <section id="about" class="section">
       <div class="wrap">
         <header class="section-head">
-          <p class="section-kicker"><span class="sec-num">01</span><span class="sec-name lang-en">About</span><span class="sec-name lang-zh">关于</span><span class="sec-mode lang-en">operator dossier</span><span class="sec-mode lang-zh">操作员档案</span></p>
+          <p class="section-kicker"><span class="sec-num">04</span><span class="sec-name lang-en">About</span><span class="sec-name lang-zh">关于</span></p>
           <h2 class="section-title lang-en">From research to systems that ship</h2>
           <h2 class="section-title lang-zh">把研究做成可落地的系统</h2>
         </header>
@@ -179,11 +590,9 @@
             <p class="lang-zh">兼具深度算法功底与一线交付能力，擅长把前沿研究做成可规模化的产品、专利与可量化业务成果。方向覆盖 NLP、ASR、CV 与大语言模型；曾在保险科技与生物信号 / 医疗健康场景把模型推到生产。</p>
             <p class="lang-en">I am currently an <strong>AI Engineering Manager</strong> at <strong>Takeda</strong>, doing <strong>hands-on</strong> AI agent architecture and development under pharmaceutical compliance constraints (MCP, A2A, orchestration, identity and security), along with engineering management. Usability, compliance, and a closed business loop come before demos. Previously I was a Senior R&amp;D Manager at <strong>AIA TSS</strong>, where I led flagship work including the group’s first production GenAI application. Earlier I built the data science and algorithm team at Neurogin from the ground up, and worked on ASR and medical NLP at Nuance and MedDataQuest (数睿科技).</p>
             <p class="lang-zh">目前在 <strong>武田（Takeda）</strong> 任 <strong>AI Engineering Manager</strong>，在制药合规约束下 <strong>hands-on</strong> 做 AI Agent 系统架构与开发（MCP、A2A、集成编排、身份安全等），并兼顾工程管理（当前占比相对较小）——可用性、合规与业务闭环优先于演示。此前在 <strong>友邦保险 AIA TSS</strong> 任高级研发经理，主导集团首个生产级 GenAI 等旗舰落地；再早带领 Neurogin 数据科学与算法团队从 0 到 1，并在 Nuance、数睿科技一线做 ASR 与医疗 NLP。</p>
-            <p class="muted lang-en">On the side I am early in building Rockbarra (non-market strategic education and geopolitical risk intelligence / contingency advisory). I also cycle and like self-hosting.</p>
-            <p class="muted lang-zh">侧边早期推进 Rockbarra（非市场战略教育 + 地缘风险情报/预案咨询）。业余骑行，喜欢 self-hosting。</p>
           </div>
           <aside class="chip-panel">
-            <p class="chip-head">&gt; ls ./skills/</p>
+            <p class="chip-head"><span class="lang-en">Focus</span><span class="lang-zh">关注点</span></p>
             <ul class="about-chips" data-i18n-aria data-en="Skills" data-zh="技能关键词" aria-label="Skills">
               <li>AI Agent</li>
               <li>MCP / A2A</li>
@@ -206,7 +615,7 @@
     <section id="experience" class="section">
       <div class="wrap">
         <header class="section-head">
-          <p class="section-kicker"><span class="sec-num">02</span><span class="sec-name lang-en">Work</span><span class="sec-name lang-zh">经历</span><span class="sec-mode lang-en">chronological system log</span><span class="sec-mode lang-zh">可核对的系统日志</span></p>
+          <p class="section-kicker"><span class="sec-num">05</span><span class="sec-name lang-en">Work</span><span class="sec-name lang-zh">经历</span></p>
           <h2 class="section-title lang-en">Selected experience</h2>
           <h2 class="section-title lang-zh">可以核对的工作记录</h2>
         </header>
@@ -284,7 +693,6 @@
               </details>
             </div>
           </li>
-
           <li class="role-item">
             <div class="role-meta">
               <p class="role-when">2020 — 2022</p>
@@ -316,7 +724,6 @@
               </details>
             </div>
           </li>
-
           <li class="role-item">
             <div class="role-meta">
               <p class="role-when">2018 — 2020</p>
@@ -335,7 +742,6 @@
               </ul>
             </div>
           </li>
-
           <li class="role-item">
             <div class="role-meta">
               <p class="role-when">2016 — 2018</p>
@@ -361,7 +767,7 @@
     <section id="edu" class="section">
       <div class="wrap">
         <header class="section-head">
-          <p class="section-kicker"><span class="sec-num">03</span><span class="sec-name lang-en">Education</span><span class="sec-name lang-zh">教育</span><span class="sec-mode lang-en">records</span><span class="sec-mode lang-zh">记录</span></p>
+          <p class="section-kicker"><span class="sec-num">06</span><span class="sec-name lang-en">Education</span><span class="sec-name lang-zh">教育</span></p>
           <h2 class="section-title lang-en">Education and patents</h2>
           <h2 class="section-title lang-zh">教育与专利</h2>
         </header>
@@ -396,47 +802,15 @@
       </div>
     </section>
 
-    <section id="side" class="section">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="section-kicker"><span class="sec-num">04</span><span class="sec-name lang-en">Side</span><span class="sec-name lang-zh">其他</span><span class="sec-mode lang-en">notes</span><span class="sec-mode lang-zh">备注</span></p>
-          <h2 class="section-title lang-en">In progress, and on the road</h2>
-          <h2 class="section-title lang-zh">进行中的事，和路上的事</h2>
-        </header>
-        <div class="note-grid">
-          <article class="note">
-            <p class="note-kicker"><span class="lang-en">Early · Co-founder</span><span class="lang-zh">早期 · 联合创始</span></p>
-            <h3>Rockbarra</h3>
-            <p class="lang-en">Non-market strategic education, plus geopolitical risk intelligence and contingency advisory. Still in early development.</p>
-            <p class="lang-zh">非市场战略教育，以及地缘政治风险情报与预案咨询。仍在早期推进中。</p>
-          </article>
-          <article class="note">
-            <p class="note-kicker"><span class="lang-en">Interest</span><span class="lang-zh">兴趣</span></p>
-            <h3 class="lang-en">Cycling</h3>
-            <h3 class="lang-zh">骑行</h3>
-            <p class="lang-en">I ride to clear my head — around Chengdu and a little farther.</p>
-            <p class="lang-zh">用骑行换脑子——成都周边与更远一点的路。</p>
-          </article>
-          <article class="note">
-            <p class="note-kicker"><span class="lang-en">Interest</span><span class="lang-zh">兴趣</span></p>
-            <h3 class="lang-en">Self-hosted infrastructure</h3>
-            <h3 class="lang-zh">自建基础设施</h3>
-            <p class="lang-en">Self-hosting: I run my own services and networks (for example a VPN), and prefer setups I can control and reproduce.</p>
-            <p class="lang-zh">Self-hosting：自己搭服务与网络（例如 VPN 等），喜欢可控、可复现的那一套。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <section id="contact" class="section">
       <div class="wrap">
         <header class="section-head">
-          <p class="section-kicker"><span class="sec-num">05</span><span class="sec-name lang-en">Contact</span><span class="sec-name lang-zh">联系</span><span class="sec-mode lang-en">uplink</span><span class="sec-mode lang-zh">联络通道</span></p>
+          <p class="section-kicker"><span class="sec-num">07</span><span class="sec-name lang-en">Contact</span><span class="sec-name lang-zh">联系</span></p>
           <h2 class="section-title lang-en">Public channels</h2>
           <h2 class="section-title lang-zh">公开渠道</h2>
         </header>
-        <p class="contact-intro lang-en">If you need to reach me, please use the public channels below. LinkedIn and X profile links are not listed yet, so they are not included as clickable addresses.</p>
-        <p class="contact-intro lang-zh">需要联系时，优先使用下面已经公开的方式。LinkedIn / X 主页链接尚未补全，因此先不放进可点击地址。</p>
+        <p class="contact-intro lang-en">Email is the reliable way to reach me. LinkedIn and X profile links are not listed yet.</p>
+        <p class="contact-intro lang-zh">写信最稳妥。LinkedIn 和 X 的主页链接还没有放上来。</p>
         <ul class="contact-list">
           <li>
             <span class="contact-label">email</span>
@@ -444,7 +818,11 @@
           </li>
           <li>
             <span class="contact-label">site</span>
-            <a href="https://jevenzh.github.io" rel="noopener noreferrer" target="_blank">jevenzh.github.io</a>
+            <a href="https://jevenzh.github.io" rel="noopener noreferrer">jevenzh.github.io</a>
+          </li>
+          <li>
+            <span class="contact-label">github</span>
+            <a href="https://github.com/jevenzh" rel="noopener noreferrer">github.com/jevenzh</a>
           </li>
           <li>
             <span class="contact-label">linkedin</span>
@@ -452,7 +830,7 @@
             <span class="placeholder-note lang-zh">链接待补全</span>
           </li>
           <li>
-            <span class="contact-label">x / twitter</span>
+            <span class="contact-label">x</span>
             <span class="placeholder-note lang-en">Link to be added</span>
             <span class="placeholder-note lang-zh">链接待补全</span>
           </li>
@@ -461,24 +839,49 @@
     </section>
   </main>
 
+  <nav class="dock" data-i18n-aria data-en="Mobile" data-zh="移动导航" aria-label="Mobile">
+    <a href="#primers">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3.5h7.5L15 7v7.5H4z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11.5 3.5V7H15" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+      <span class="lang-en">Primers</span><span class="lang-zh">指南</span>
+    </a>
+    <a href="#practice">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 2.5v2.2M9 13.3V15.5M2.5 9h2.2M13.3 9H15.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <span class="lang-en">Practice</span><span class="lang-zh">实践</span>
+    </a>
+    <a href="#lab">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 2.5h5M7.2 2.5v4L3.8 14a2 2 0 0 0 1.8 2.8h6.8a2 2 0 0 0 1.8-2.8L10.8 6.5v-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      <span class="lang-en">Lab</span><span class="lang-zh">实验室</span>
+    </a>
+    <a href="#experience">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="4" width="12" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 4V3.2A1.2 1.2 0 0 1 8.2 2h1.6A1.2 1.2 0 0 1 11 3.2V4M3 8h12" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+      <span class="lang-en">Work</span><span class="lang-zh">经历</span>
+    </a>
+    <a href="#contact">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="4" width="13" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 5l6 5 6-5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+      <span class="lang-en">Contact</span><span class="lang-zh">联系</span>
+    </a>
+  </nav>
+
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <p>© <span id="year"></span> Jeven Zhang · 张家伟</p>
-      <p class="muted small lang-en">static site · no phone or address on this page</p>
+      <p class="footer-tools">
+        <a href="#about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a>
+        <a href="#edu"><span class="lang-en">Education</span><span class="lang-zh">教育</span></a>
+        <button type="button" class="matrix-btn" data-matrix-toggle aria-pressed="false" data-i18n-aria data-en="Matrix mode" data-zh="矩阵模式" aria-label="Matrix mode">
+          <span class="lang-en">Matrix mode</span>
+          <span class="lang-zh">矩阵模式</span>
+        </button>
+        <button type="button" class="boot-replay" id="boot-replay"><span class="lang-en">↻ Replay terminal intro</span><span class="lang-zh">↻ 重播终端入场</span></button>
+      </p>
+      <p class="muted small lang-en">Static site · no phone or address on this page</p>
       <p class="muted small lang-zh">静态站点 · 本页不刊登电话或地址</p>
     </div>
   </footer>
 
   <div class="talk-dialog-root" id="talk-dialog-root" hidden>
     <div class="talk-backdrop" data-talk-close="true"></div>
-    <div
-      class="talk-window"
-      id="talk-dialog"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="talk-window-title"
-      tabindex="-1"
-    >
+    <div class="talk-window" id="talk-dialog" role="dialog" aria-modal="true" aria-labelledby="talk-window-title" tabindex="-1">
       <div class="talk-window-bar">
         <h2 id="talk-window-title">Talk with Jeven</h2>
         <button type="button" class="talk-window-close" data-talk-close="true" data-i18n-aria data-en="Close" data-zh="关闭" aria-label="Close">×</button>
@@ -502,10 +905,16 @@
     </div>
   </div>
 
+  <noscript>
+    <style>.pillar-panel[hidden] { display: block !important; }</style>
+  </noscript>
+
   <script src="lang.js"></script>
+  <script src="theme.js"></script>
   <script src="matrix.js"></script>
   <script src="intro.js"></script>
   <script src="talk.js"></script>
+  <script src="practice.js"></script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>

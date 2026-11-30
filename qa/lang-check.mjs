@@ -44,7 +44,7 @@ assert(
   !/\.hero-shell\s*\{[^}]*width:\s*100%/.test(css),
   "hero shell shares the wrap instead of flushing to the viewport"
 );
-assert(css.includes("hero-rail") && css.includes("hero-shell"), "desktop hero uses a wide shell and section rail");
+assert(css.includes("hero-shell") && css.includes(".dock"), "desktop hero keeps a wide shell and mobile uses a bottom dock");
 assert(css.includes("html:not(.is-zh) .lang-zh") && css.includes("html.is-zh .lang-en"), "inactive language is hidden in CSS");
 assert(css.includes("max-width: 42rem") || css.includes("max-width: 38rem"), "body copy keeps a readable measure");
 assert(

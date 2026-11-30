@@ -1,8 +1,14 @@
 # Jeven 个人主页
 
-单页静态站点，无需构建。默认英文，可切换中文，面向国际招聘读者。整页是电影感的 Matrix 视觉：可见的多层代码雨、终端等宽字体、大号扫描线标题；金色只保留在 “Talk with Jeven” 粒子邀请。
+单页静态站点，无需构建。默认是浅色编辑画布（暖灰底、高对比正文、橙色强调 `#ea6a28` / `#f7770f`），可切换深色；选择记在 `localStorage`，首屏脚本会在绘制前应用，避免闪烁。
 
-“Talk with Jeven” 由香槟金粒子组成文字：首次从右侧流入并在约 4–5 秒内聚合成形；指针靠近会推开并带一点旋动，离开后约 1 秒内重新聚拢。点击后打开预设的中英文说明，并提供返回，不是实时聊天。尊重 `prefers-reduced-motion`（静态标题，跳过开场与雨滴）。代码雨也可在页头手动暂停。
+全屏 Matrix 代码雨和开机序列不再挡住首页。页头和页脚有一个 **Matrix** 开关，打开后才是原来的绿色雨和可重播的终端入场。默认英文，可切换简体中文。
+
+## 栏目
+
+- **交互指南**：沿水（已上线，课程在 `http://jevenzzh.tech/alongwater/`）、OpenDuck Mini（草稿）。格子用 `auto-fit`，以后加卡片即可。个人主页仍在 `https://jevenzh.github.io`。旧书签 `#outline`、`#academy`、`#atlas`、`#field` 会跳到课程站对应位置。
+- **AI 工程实践**：五个可切换的判断（LLM、RAG、智能体、评测、微调与推理），带内联 SVG 流程，以及温度滑杆、工作流/智能体切换、`p^n` 可靠度计算。
+- **实验室、经历、教育与专利、联系**：保留原有公开经历、学位和三件专利全文。
 
 ## 本地预览
 
@@ -24,21 +30,23 @@ node qa/check.mjs
 
 | 文件 | 说明 |
 |------|------|
-| `index.html` | 结构与既有公开文案 |
-| `styles.css` | 电影感 Matrix 视觉与排版 |
-| `talk.js` | Talk with Jeven 粒子字与预设对话 |
-| `matrix.js` | 全页、可暂停的多层 Matrix 雨 |
-| `lang.js` | 全站 EN / 中文切换（默认英文，可记住选择） |
-| `intro.js` | 可跳过的开机序列（同一标签页内刷新不重播） |
-| `qa/check.mjs` | 内容与粒子辅助函数检查 |
+| `index.html` | 页面结构与中英文文案 |
+| `styles.css` | 浅色/深色画布、玻璃页头、移动端底栏、Matrix 主题 |
+| `theme.js` | 深色与 Matrix 开关 |
+| `practice.js` | 五个支柱的交互 |
+| `lang.js` | 全站 EN / 中文切换 |
+| `matrix.js` | 仅在 Matrix 模式下落雨 |
+| `intro.js` | 可选的终端入场，默认不播放 |
+| `talk.js` | 预设的 “Talk with Jeven” 说明 |
+| `qa/check.mjs` | 内容、主题、支柱与布局检查 |
 
 ## 字体（Google Fonts CDN）
 
-- **Chakra Petch** — 显示标题（姓名、章节）
-- **Noto Sans SC** — 导航与正文，中文标题
-- **Share Tech Mono** / **IBM Plex Mono** — 终端标签、坐标与开机序列
-- **Playfair Display** — 仅用于 “Talk with Jeven” 粒子字形
+- **Outfit** — 标题
+- **Source Sans 3** / **Noto Sans SC** — 正文与中文
+- **IBM Plex Mono** — 标签与图中的短字
+- **Share Tech Mono** / **VT323** — 只用于 Matrix 终端入场
 
 ## 部署
 
-推送到 `master` 后，`.github/workflows/publish.yml` 会把静态文件强制发布到 `gh-pages`。线上地址为 [https://jevenzh.github.io](https://jevenzh.github.io)。没有自定义域名。联系区仅展示已经公开的邮箱与站点；LinkedIn / X 链接尚未补全。
+推送到 `master` 后，`.github/workflows/publish.yml` 会把静态文件强制发布到 `gh-pages`。个人主页仍是 [https://jevenzh.github.io](https://jevenzh.github.io)，不迁到 `jevenzzh.tech`。课程和现场教材放在 `http://jevenzzh.tech`（目前只有 HTTP）。联系区展示已经公开的邮箱、站点和 GitHub；LinkedIn / X 链接尚未补全。
