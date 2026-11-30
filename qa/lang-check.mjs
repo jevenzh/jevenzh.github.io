@@ -113,6 +113,28 @@ const requiredEn = [
 for (const s of requiredEn) {
   assert(html.includes(s), "English copy includes: " + s);
 }
+assert(
+  html.includes("AIA Digital+ · Senior Manager, AI R&amp;D (previously Senior Data Scientist)") &&
+    html.includes("友邦 AIA Digital+ · AI 研发高级经理（此前任资深数据科学家）"),
+  "AIA Digital+ experience heading omits the former TSS name"
+);
+const siteCopy = [
+  "index.html",
+  "talk.js",
+  "intro.js",
+  "lang.js",
+  "matrix.js",
+  "practice.js",
+  "theme.js",
+  "styles.css",
+  "README.md"
+]
+  .map((file) => fs.readFileSync(path.join(root, file), "utf8"))
+  .join("\n");
+assert(
+  !siteCopy.includes("formerly AIA TSS") && !siteCopy.includes("原 AIA TSS"),
+  "formerly AIA TSS does not appear in site copy"
+);
 
 function loadLang(storage) {
   const classNames = new Set();

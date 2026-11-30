@@ -36,8 +36,26 @@ assert(
 assert(!about.includes("AIA TSS") && !about.includes("友邦保险"), "about no longer uses the AIA TSS name");
 const experience = html.slice(html.indexOf('id="experience"'), html.indexOf('id="edu"'));
 assert(
-  experience.includes("AIA Digital+ (formerly AIA TSS)") && experience.includes("友邦 AIA Digital+（原 AIA TSS）"),
-  "experience heading names AIA Digital+ and the former TSS name once"
+  experience.includes("AIA Digital+ · Senior Manager, AI R&amp;D (previously Senior Data Scientist)") &&
+    experience.includes("友邦 AIA Digital+ · AI 研发高级经理（此前任资深数据科学家）"),
+  "experience heading names AIA Digital+ without a former TSS label"
+);
+const siteCopy = [
+  "index.html",
+  "talk.js",
+  "intro.js",
+  "lang.js",
+  "matrix.js",
+  "practice.js",
+  "theme.js",
+  "styles.css",
+  "README.md"
+]
+  .map((file) => fs.readFileSync(path.join(root, file), "utf8"))
+  .join("\n");
+assert(
+  !siteCopy.includes("formerly AIA TSS") && !siteCopy.includes("原 AIA TSS"),
+  "formerly AIA TSS does not appear in site copy"
 );
 assert(
   experience.includes("Senior Manager, AI R&amp;D (previously Senior Data Scientist)") &&
