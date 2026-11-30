@@ -79,7 +79,9 @@ assert(runRedirect("#outline") === "http://jevenzzh.tech/alongwater/#outline", "
 assert(runRedirect("#academy") === "http://jevenzzh.tech/alongwater/#academy", "academy bookmark leaves the homepage");
 assert(runRedirect("#atlas") === "http://jevenzzh.tech/alongwater/#atlas", "atlas bookmark leaves the homepage");
 assert(runRedirect("#field") === "http://jevenzzh.tech/alongwater/#field", "field bookmark leaves the homepage");
-assert(runRedirect("#practice") === null && runRedirect("") === null && runRedirect("#Outline") === null, "other hashes stay on the personal homepage");
+assert(runRedirect("#Outline") === "http://jevenzzh.tech/alongwater/#outline", "legacy hashes match regardless of case");
+assert(redirect[1].includes("toLowerCase()"), "course redirect lowercases the hash");
+assert(runRedirect("#practice") === null && runRedirect("") === null && runRedirect("#about") === null, "other hashes stay on the personal homepage");
 assert(html.includes("OpenDuck Mini") && html.includes("https://github.com/apirrone/Open_Duck_Mini"), "OpenDuck primer links the robot repo");
 assert(html.includes("https://github.com/nomi-bot/agent-voice-interface"), "Agent Voice Interface link retained");
 assert(html.includes("FarmBot"), "FarmBot lab card is present");

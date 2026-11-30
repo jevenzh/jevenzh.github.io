@@ -1,9 +1,8 @@
 /* Cinematic Matrix rain — bright heads, long dark trails, depth layers.
-   Disabled when prefers-reduced-motion. Can be paused from the page control. */
+   Disabled when prefers-reduced-motion. Runs only while Matrix mode is on. */
 (function (root) {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var canvas = document.getElementById("matrix");
-  var toggle = document.getElementById("rain-toggle");
   var paused = false;
   var raf = 0;
   var last = 0;
@@ -39,28 +38,9 @@
     if (canvas) canvas.style.display = "none";
   }
 
-  function applyToggle() {
-    if (!toggle) return;
-    toggle.setAttribute("aria-pressed", paused ? "true" : "false");
-    toggle.classList.toggle("is-paused", paused);
-    var resume = toggle.querySelector(".rain-label-resume");
-    var pause = toggle.querySelector(".rain-label-pause");
-    if (resume) resume.hidden = !paused;
-    if (pause) pause.hidden = paused;
-    var en = paused ? "Resume the code rain" : "Pause the code rain";
-    var zh = paused ? "恢复代码雨" : "暂停代码雨";
-    var zhPage = document.documentElement.classList.contains("is-zh");
-    if (toggle.getAttribute("data-en")) {
-      toggle.setAttribute("data-en", en);
-      toggle.setAttribute("data-zh", zh);
-    }
-    toggle.setAttribute("aria-label", zhPage ? zh : en);
-  }
-
   function setPaused(next) {
     if (!ctx || reduce.matches) return;
     paused = !!next;
-    applyToggle();
     if (paused) {
       stopLoop();
     } else if (visible && !raf) {
@@ -264,11 +244,6 @@
     return !!(document.documentElement && document.documentElement.classList.contains("matrix-mode"));
   }
 
-  function showToggle(on) {
-    if (!toggle) return;
-    toggle.hidden = !on;
-  }
-
   function enableRain() {
     if (reduce.matches || !canvas) return;
     if (!ctx) {
@@ -276,8 +251,6 @@
       if (!ctx) return;
     }
     paused = false;
-    showToggle(true);
-    applyToggle();
     start();
   }
 
@@ -286,13 +259,11 @@
     stopLoop();
     if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
     hideCanvas();
-    showToggle(false);
   }
 
   function syncRain() {
     if (reduce.matches || !canvas) {
       disableRain();
-      showToggle(false);
       return;
     }
     if (matrixOn()) enableRain();
@@ -334,23 +305,12 @@
     io.observe(canvas);
   }
 
-  if (toggle) {
-    toggle.addEventListener("click", function () {
-      if (!matrixOn() || reduce.matches) return;
-      setPaused(!paused);
-    });
-  }
-
   document.addEventListener("jeven:matrix", syncRain);
 
   if (reduce.addEventListener) {
     reduce.addEventListener("change", function (e) {
-      if (e.matches) {
-        showToggle(false);
-        disableRain();
-      } else {
-        syncRain();
-      }
+      if (e.matches) disableRain();
+      else syncRain();
     });
   }
 

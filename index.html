@@ -11,8 +11,9 @@
       try {
         var loc = window.location;
         if (!loc || !loc.hash) return;
+        var hash = loc.hash.toLowerCase();
         var legacy = { "#outline": 1, "#academy": 1, "#atlas": 1, "#field": 1 };
-        if (legacy[loc.hash]) loc.replace("http://jevenzzh.tech/alongwater/" + loc.hash);
+        if (legacy[hash]) loc.replace("http://jevenzzh.tech/alongwater/" + hash);
       } catch (e) {}
     })();
   </script>
@@ -115,7 +116,7 @@
             <p class="hero-role"><span class="lang-en">AI Engineering Manager · Enterprise Agents, Interactive Primers &amp; Open-Source Robotics · Chengdu</span><span class="lang-zh">AI Engineering Manager · 企业级智能体、交互指南与开源机器人 · 成都</span></p>
           </div>
           <p class="hero-lead lang-en">I build production agent systems under real compliance constraints, and I write colorful primers you can learn from in the browser — a lure-fishing field guide, and a biped robot you can print.</p>
-          <p class="hero-lead lang-zh">在真实合规约束下做能上线的 Agent 系统，也写可以在浏览器里学完的彩色指南：一路亚野外手册，一台可以自己打印的双足机器人。</p>
+          <p class="hero-lead lang-zh">在真实合规约束下做能上线的 Agent 系统，也写可以在浏览器里学完的彩色指南：一本路亚野外手册，一台可以自己打印的双足机器人。</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#primers"><span class="lang-en">Open the primers</span><span class="lang-zh">打开指南</span></a>
             <a class="btn btn-ghost" href="#practice"><span class="lang-en">AI engineering practice</span><span class="lang-zh">AI 工程实践</span></a>
