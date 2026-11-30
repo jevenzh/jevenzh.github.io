@@ -516,9 +516,14 @@ html.is-zh .section-title {
 
 .primer-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   min-width: 0;
+}
+
+/* Three live cards share one row. Stack before a 2 + 1 orphan can appear. */
+@media (max-width: 1080px) {
+  .primer-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 .primer-card,
@@ -538,11 +543,19 @@ html.is-zh .section-title {
   container-type: inline-size;
   container-name: primer;
   padding: 0.85rem;
+  display: flex;
 }
 
 .primer-layout {
   display: grid;
   gap: 0.85rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.primer-body {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
 }
 
@@ -616,7 +629,8 @@ html.is-zh .section-title {
   display: flex;
   flex-wrap: wrap;
   gap: 0.8rem;
-  margin-top: 0.85rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
   font-weight: 600;
 }
 

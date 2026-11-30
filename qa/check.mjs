@@ -87,6 +87,44 @@ const openduckHrefs = [...html.matchAll(/href="([^"]*openduck[^"]*)"/g)].map((m)
 assert(openduckHrefs.length >= 3 && openduckHrefs.every((href) => href === "http://jevenzzh.tech/openduck/"), "OpenDuck Mini card links to the course host over HTTP");
 assert(html.includes("Draft Live") && html.includes("初版上线"), "OpenDuck Mini status is draft live in EN and ZH");
 assert(!html.includes("Coming soon") && !html.includes("即将推出"), "OpenDuck Mini is no longer marked coming soon");
+const primerCards = [...html.matchAll(/<article class="primer-card">([\s\S]*?)<\/article>/g)].map((m) => m[1]);
+const farmCard = primerCards.find((card) => card.includes("FarmBot × Food Robotics"));
+assert(primerCards.length === 3 && !!farmCard, "three primer cards, including FarmBot × Food Robotics");
+assert(
+  farmCard && farmCard.includes("badge badge-live") && farmCard.includes(">Live<") && farmCard.includes(">已上线<"),
+  "FarmBot primer is marked live in EN and ZH"
+);
+const farmCardHrefs = farmCard ? [...farmCard.matchAll(/href="([^"]*)"/g)].map((m) => m[1]) : [];
+assert(
+  farmCardHrefs.length >= 3 && farmCardHrefs.every((href) => href === "http://jevenzzh.tech/farmbot/"),
+  "FarmBot primer card links to the course host over HTTP"
+);
+assert(
+  !!farmCard && farmCard.includes('target="_blank"') && farmCard.includes('rel="noopener noreferrer"'),
+  "FarmBot primer links open in a new tab with noopener noreferrer"
+);
+assert(
+  !!farmCard && farmCard.includes("X-axis") && farmCard.includes("UTM") && farmCard.includes("Food Robotics") && farmCard.includes("courtyard"),
+  "FarmBot English copy names the courtyard build, toolhead, and landscape"
+);
+assert(
+  !!farmCard && farmCard.includes("X 轴") && farmCard.includes("磁吸") && farmCard.includes("庭院") && farmCard.includes("Food Robotics"),
+  "FarmBot Chinese copy names the courtyard build, toolhead, and landscape"
+);
+assert(html.includes("Read the FarmBot × Food Robotics deep dive →"), "lab card has the English FarmBot deep-dive link");
+assert(html.includes("查看 FarmBot × Food Robotics 实操详情页 →"), "lab card has the Chinese FarmBot deep-dive link");
+const lab = html.slice(html.indexOf('id="lab"'), html.indexOf('id="about"'));
+assert(
+  lab.includes('href="http://jevenzzh.tech/farmbot/"') && lab.includes('target="_blank"') && lab.includes('rel="noopener noreferrer"'),
+  "lab FarmBot mention links out to the primer"
+);
+const farmbotHrefs = [...html.matchAll(/href="([^"]*farmbot[^"]*)"/gi)].map((m) => m[1]);
+assert(
+  farmbotHrefs.length >= 4 && farmbotHrefs.every((href) => href === "http://jevenzzh.tech/farmbot/"),
+  "every FarmBot href is the HTTP course URL"
+);
+assert(/grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/.test(css), "primer grid is three equal columns");
+assert(/max-width:\s*1080px\)[\s\S]*\.primer-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/.test(css), "primer grid stacks to one column before a 2 + 1 orphan");
 assert(html.includes("https://github.com/nomi-bot/agent-voice-interface"), "Agent Voice Interface link retained");
 assert(html.includes("FarmBot"), "FarmBot lab card is present");
 assert(html.includes('id="temp-slider"') && html.includes("The sky is"), "temperature widget is present");
