@@ -26,7 +26,36 @@ assert(html.includes("Jeven"), "preserves English name");
 assert(html.includes("武田"), "preserves Takeda");
 assert(html.includes("AI Engineering Manager"), "preserves current title");
 assert(html.includes("MCP"), "preserves MCP work");
-assert(html.includes("友邦保险"), "preserves AIA");
+assert(html.includes("AIA Digital+"), "preserves AIA Digital+");
+assert(html.includes("友邦 AIA Digital+"), "preserves AIA Digital+ in Chinese");
+const about = html.slice(html.indexOf('id="about"'), html.indexOf('id="experience"'));
+assert(
+  about.includes("<strong>AIA Digital+</strong>") && about.includes("<strong>友邦 AIA Digital+</strong>"),
+  "about names AIA Digital+ without the former TSS label"
+);
+assert(!about.includes("AIA TSS") && !about.includes("友邦保险"), "about no longer uses the AIA TSS name");
+const experience = html.slice(html.indexOf('id="experience"'), html.indexOf('id="edu"'));
+assert(
+  experience.includes("AIA Digital+ (formerly AIA TSS)") && experience.includes("友邦 AIA Digital+（原 AIA TSS）"),
+  "experience heading names AIA Digital+ and the former TSS name once"
+);
+assert(
+  experience.includes("Senior Manager, AI R&amp;D (previously Senior Data Scientist)") &&
+    experience.includes("AI 研发高级经理（此前任资深数据科学家）"),
+  "AIA title shows the Senior Manager progression in EN and ZH"
+);
+assert(
+  experience.includes("2026 — Present") && experience.includes("2026 — 至今") && experience.includes("Chengdu") && experience.includes("成都"),
+  "Takeda dates are year-only and keep Chengdu"
+);
+assert(experience.includes("2022 — 2026"), "AIA dates are a year-only range");
+assert(
+  experience.includes("2020 — 2022") && experience.includes("2018 — 2020") && experience.includes("2016 — 2018"),
+  "earlier roles keep year-only ranges"
+);
+assert(!/\b(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b/.test(experience), "work history has no month abbreviations");
+assert(!/until joining Takeda|入职武田前|DEC 2022 起|before Takeda/.test(experience), "open-ended month phrasing is gone from work history");
+assert(experience.includes("Audit Genius") && experience.includes("Head of the R&amp;D team"), "AIA leadership and Audit Genius framing stay");
 assert(html.includes("Audit Genius"), "preserves Audit Genius");
 assert(html.includes("Neurogin"), "preserves Neurogin");
 assert(html.includes("Nuance"), "preserves Nuance");

@@ -34,7 +34,7 @@
         {
           id: "work",
           title: "最近在做什么？",
-          body: "在制药合规约束下把 Agent 系统做成可用、可审计的交付，而不是演示。此前在友邦保险 AIA TSS 主导集团首个生产级 GenAI 等落地，也曾在 Neurogin、Nuance、数睿科技做数据科学、ASR 与医疗 NLP。"
+          body: "在制药合规约束下把 Agent 系统做成可用、可审计的交付，而不是演示。此前在友邦 AIA Digital+ 主导集团首个生产级 GenAI 等落地，也曾在 Neurogin、Nuance、数睿科技做数据科学、ASR 与医疗 NLP。"
         },
         {
           id: "contact",
@@ -56,7 +56,7 @@
         {
           id: "work",
           title: "What is the recent work?",
-          body: "I focus on making agent systems usable and auditable under pharmaceutical compliance constraints, not demo-only prototypes. Previously at AIA TSS I led flagship work including the group’s first production GenAI application, and earlier I worked on data science, ASR, and medical NLP at Neurogin, Nuance, and MedDataQuest."
+          body: "I focus on making agent systems usable and auditable under pharmaceutical compliance constraints, not demo-only prototypes. Previously at AIA Digital+ I led flagship work including the group’s first production GenAI application, and earlier I worked on data science, ASR, and medical NLP at Neurogin, Nuance, and MedDataQuest."
         },
         {
           id: "contact",

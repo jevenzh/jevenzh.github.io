@@ -95,7 +95,7 @@ assert(enItems.length >= 40 && zhItems.length >= 40, "translation pairs exist at
 assert(enItems.every((s) => s.length > 0) && zhItems.every((s) => s.length > 0), "no empty English or Chinese translation strings");
 assert(Math.abs(enItems.length - zhItems.length) <= 2, "English and Chinese string counts are aligned (en=" + enItems.length + ", zh=" + zhItems.length + ")");
 
-const requiredZh = ["张家伟", "武田", "友邦保险", "数睿科技", "四川大学", "技术细节 / 展开完整经历", "链接待补全"];
+const requiredZh = ["张家伟", "武田", "友邦 AIA Digital+", "数睿科技", "四川大学", "技术细节 / 展开完整经历", "链接待补全"];
 for (const s of requiredZh) {
   assert(html.includes(s), "Chinese copy retains: " + s);
 }
