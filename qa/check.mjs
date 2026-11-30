@@ -82,7 +82,11 @@ assert(runRedirect("#field") === "http://jevenzzh.tech/alongwater/#field", "fiel
 assert(runRedirect("#Outline") === "http://jevenzzh.tech/alongwater/#outline", "legacy hashes match regardless of case");
 assert(redirect[1].includes("toLowerCase()"), "course redirect lowercases the hash");
 assert(runRedirect("#practice") === null && runRedirect("") === null && runRedirect("#about") === null, "other hashes stay on the personal homepage");
-assert(html.includes("OpenDuck Mini") && html.includes("https://github.com/apirrone/Open_Duck_Mini"), "OpenDuck primer links the robot repo");
+assert(html.includes("OpenDuck Mini"), "OpenDuck primer is present");
+const openduckHrefs = [...html.matchAll(/href="([^"]*openduck[^"]*)"/g)].map((m) => m[1]);
+assert(openduckHrefs.length >= 3 && openduckHrefs.every((href) => href === "http://jevenzzh.tech/openduck/"), "OpenDuck Mini card links to the course host over HTTP");
+assert(html.includes("Draft Live") && html.includes("初版上线"), "OpenDuck Mini status is draft live in EN and ZH");
+assert(!html.includes("Coming soon") && !html.includes("即将推出"), "OpenDuck Mini is no longer marked coming soon");
 assert(html.includes("https://github.com/nomi-bot/agent-voice-interface"), "Agent Voice Interface link retained");
 assert(html.includes("FarmBot"), "FarmBot lab card is present");
 assert(html.includes('id="temp-slider"') && html.includes("The sky is"), "temperature widget is present");

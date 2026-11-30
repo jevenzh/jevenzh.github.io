@@ -6,7 +6,7 @@
 
 ## 栏目
 
-- **交互指南**：沿水（已上线，课程在 `http://jevenzzh.tech/alongwater/`）、OpenDuck Mini（草稿）。格子用 `auto-fit`，以后加卡片即可。个人主页仍在 `https://jevenzh.github.io`。旧书签 `#outline`、`#academy`、`#atlas`、`#field` 会跳到课程站对应位置。
+- **交互指南**：沿水（已上线，课程在 `http://jevenzzh.tech/alongwater/`）、OpenDuck Mini（初版上线，课程在 `http://jevenzzh.tech/openduck/`）。格子用 `auto-fit`，以后加卡片即可。个人主页仍在 `https://jevenzh.github.io`。旧书签 `#outline`、`#academy`、`#atlas`、`#field` 会跳到课程站对应位置。
 - **AI 工程实践**：五个可切换的判断（LLM、RAG、智能体、评测、微调与推理），带内联 SVG 流程，以及温度滑杆、工作流/智能体切换、`p^n` 可靠度计算。
 - **实验室、经历、教育与专利、联系**：保留原有公开经历、学位和三件专利全文。
 
